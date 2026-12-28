@@ -1,0 +1,1622 @@
+
+body {
+  background: #DCE4E8;
+}
+
+.page {
+  position: relative;
+  overflow: hidden;
+  background: #DCE4E8;
+  font-family: Inter, sans-serif;
+  color: #3A1E15;
+}
+
+/* текстуры: дерево и бумага */
+.wood {
+  background: url("../images/wood.jpg") 0 0 / 41.67vw 69.44vw repeat, #5B2F1E;
+}
+
+.paper {
+  background: url("../images/paper.jpg") 0 0 / 35.56vw repeat, #F5F1E8;
+}
+
+/* зерно плёнки поверх всего сайта */
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: url("../images/grain.png") 0 0 / 17.78vw repeat;
+  opacity: .32;
+  mix-blend-mode: overlay;
+}
+
+/* цветные блики, как на старой плёнке */
+.leak {
+  position: absolute;
+  z-index: 8;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(2.08vw);
+}
+
+.leak-1 {
+  left: 76.39vw;
+  top: -8.33vw;
+  width: 29.17vw;
+  height: 29.17vw;
+  background: radial-gradient(circle, rgba(255, 170, 110, .9), rgba(255, 120, 60, 0) 70%);
+}
+
+.leak-2 {
+  left: -9.72vw;
+  top: 56.94vw;
+  width: 26.39vw;
+  height: 26.39vw;
+  background: radial-gradient(circle, rgba(166, 227, 211, .9), rgba(166, 227, 211, 0) 70%);
+}
+
+/* блестящие камушки */
+.gem {
+  background: url("../images/gem.png") center / contain no-repeat;
+  filter: drop-shadow(0 0.21vw 0.28vw rgba(20, 10, 6, .35));
+}
+
+.gem-m {
+  background-image: url("../images/gem-mint.png");
+}
+
+.gem-b {
+  background-image: url("../images/gem-brown.png");
+}
+
+.hero > .gem {
+  position: absolute;
+}
+
+/* маленькие кружочки */
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  background: #3A1E15;
+}
+
+.dot-mint {
+  background: #A6E3D3;
+}
+
+/* фото в прозрачном файлике */
+.sleeve {
+  position: absolute;
+}
+
+.sleeve .ph {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.42vw;
+  border: 1px solid rgba(255, 255, 255, .65);
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, .1) 52%, transparent 60%) 0 0 / 300% 100%;
+  background-color: rgba(220, 235, 240, .16);
+}
+
+/* полоска с дырочками сбоку файлика */
+.holes {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1.81vw;
+  background: rgba(255, 255, 255, .3);
+  border-right: 1px solid rgba(255, 255, 255, .6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.holes span {
+  width: 0.69vw;
+  height: 0.69vw;
+  border-radius: 50%;
+  background: #5B2F1E;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5);
+}
+
+.hero {
+  position: relative;
+  height: 81.94vw;
+}
+
+.hero-wood {
+  position: absolute;
+  left: 58.75vw;
+  top: 0;
+  width: 41.25vw;
+  height: 62.5vw;
+}
+
+/* лёгкая тень поверх дерева */
+.hero-wood::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(0, 0, 0, .2));
+}
+
+.hero-mint {
+  position: absolute;
+  left: 0;
+  top: 62.5vw;
+  width: 100%;
+  height: 19.44vw;
+  background: radial-gradient(60% 120% at 30% 0%, #C4EFE3 0%, #A6E3D3 55%, #8FD6C4 100%);
+}
+
+.hero-dark {
+  position: absolute;
+  left: 81.94vw;
+  top: 59.72vw;
+  width: 18.06vw;
+  height: 22.22vw;
+  background: #141010;
+}
+
+.hero-brown {
+  position: absolute;
+  left: 0;
+  top: 59.72vw;
+  width: 4.86vw;
+  height: 22.22vw;
+  background: #5B2F1E;
+}
+
+/* три подписи сверху */
+.meta {
+  position: absolute;
+  left: 3.33vw;
+  right: 3.33vw;
+  top: 2.5vw;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.67vw;
+  font: 500 0.76vw/1.4 'JetBrains Mono', monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.meta-1 {
+  grid-column: 1 / span 3;
+}
+
+.meta-2 {
+  grid-column: 5 / span 3;
+}
+
+.meta-3 {
+  grid-column: 10 / span 3;
+  color: #A6E3D3;
+  text-align: right;
+}
+
+/* большое Morrow: чёрное, а кусок над деревом мятный */
+.hero-title {
+  position: absolute;
+  left: 2.78vw;
+  top: 4.86vw;
+  width: 76.39vw;
+  height: 25vw;
+}
+
+.hero-title h1,
+.hero-title-mint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font: 400 22.92vw/1 'Pinyon Script', cursive;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+.hero-title h1 {
+  color: #141010;
+}
+
+.hero-title-mint {
+  color: #A6E3D3;
+  clip-path: inset(0 0 0 55.97vw);
+}
+
+.album {
+  position: absolute;
+  left: 4.17vw;
+  top: 27.78vw;
+  font: 400 18.75vw/1 'Great Vibes', cursive;
+  color: #5B2F1E;
+  white-space: nowrap;
+}
+
+.sleeve-hero {
+  left: 70.14vw;
+  top: 29.17vw;
+  width: 25vw;
+  height: 32.64vw;
+  transform: rotate(5deg);
+  z-index: 3;
+}
+
+.sleeve-hero .ph {
+  left: 2.08vw;
+  top: 1.53vw;
+  width: 21.53vw;
+  height: 29.58vw;
+  background: #F6F3EC;
+  padding: 0.83vw 0.83vw 3.89vw;
+  box-shadow: 0 1.25vw 2.78vw rgba(20, 8, 4, .45);
+}
+
+/* фото в файлике на главном экране */
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ph-caption {
+  position: absolute;
+  left: 1.11vw;
+  bottom: 0.97vw;
+  font: 500 1.81vw/1 Caveat, cursive;
+  color: #3A1E15;
+}
+
+.sleeve-hero .sheen {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25), 0 0.69vw 2.08vw rgba(0, 0, 0, .2);
+}
+
+/* мятные кусочки скотча */
+.tag {
+  position: absolute;
+  background: #A6E3D3;
+}
+
+.tag-1 {
+  left: -2.78vw;
+  top: 4.17vw;
+  width: 4.86vw;
+  height: 1.81vw;
+  transform: rotate(-24deg);
+  box-shadow: 0 0.21vw 0.42vw rgba(0, 0, 0, .2);
+}
+
+.tag-2 {
+  left: -1.53vw;
+  top: 14.58vw;
+  width: 0.83vw;
+  height: 3.19vw;
+  transform: rotate(-10deg);
+}
+
+.tag-3 {
+  left: -2.08vw;
+  top: 22.92vw;
+  width: 3.75vw;
+  height: 1.53vw;
+  background: #8FD6C4;
+  transform: rotate(18deg);
+  box-shadow: 0 0.21vw 0.42vw rgba(0, 0, 0, .2);
+}
+
+/* звезда с фотографией */
+.star {
+  position: absolute;
+  left: 7.64vw;
+  top: 52.78vw;
+  width: 27.78vw;
+  height: 27.78vw;
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+  z-index: 2;
+}
+
+.star-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seal-wrap {
+  position: absolute;
+  left: 83.06vw;
+  top: 62.5vw;
+  width: 15.97vw;
+  height: 15.97vw;
+  z-index: 3;
+}
+
+.seal {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* точка, из которой разлетаются камушки */
+.burst {
+  position: absolute;
+  left: 81.94vw;
+  top: 44.44vw;
+  width: 0;
+  height: 0;
+  z-index: 5;
+}
+
+.burst .b {
+  position: absolute;
+}
+
+.hero-text {
+  position: absolute;
+  left: 54.17vw;
+  top: 65.97vw;
+  width: 25.69vw;
+  font: italic 400 2.64vw/1.15 'Playfair Display', serif;
+  color: #3A1E15;
+}
+
+
+.film {
+  position: relative;
+  height: 20.83vw;
+  background: #2B140D;
+  overflow: hidden;
+}
+
+/* дырочки плёнки сверху и снизу */
+.film-holes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0.97vw;
+  background: repeating-linear-gradient(90deg, #DCE4E8 0 1.11vw, transparent 1.11vw 2.64vw);
+  opacity: .85;
+}
+
+.film-holes-top {
+  top: 0.97vw;
+}
+
+.film-holes-bottom {
+  bottom: 0.97vw;
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  top: 3.19vw;
+  display: flex;
+  gap: 1.39vw;
+  width: max-content;
+}
+
+.flick {
+  width: 12.5vw;
+  height: 14.44vw;
+}
+
+.flick img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memory {
+  position: relative;
+  height: 91.67vw;
+  overflow: hidden;
+}
+
+.memory-head {
+  position: absolute;
+  left: 3.33vw;
+  top: 2.78vw;
+  display: flex;
+  align-items: baseline;
+  gap: 2.5vw;
+  color: #A6E3D3;
+}
+
+.memory-head h2 {
+  font: 400 9.72vw/.9 'Great Vibes', cursive;
+  white-space: nowrap;
+}
+
+.memory-head span {
+  font: 500 0.76vw/1.5 'JetBrains Mono', monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* коробка с воспоминаниями */
+.box {
+  position: absolute;
+  left: 4.86vw;
+  top: 15.28vw;
+  width: 90.28vw;
+  height: 72.22vw;
+  background: linear-gradient(180deg, #2B140D, #1E0E08);
+  border-radius: 0.69vw;
+  box-shadow: 0 3.47vw 6.25vw rgba(0, 0, 0, .55), inset 0 0 0 2px rgba(166, 227, 211, .15);
+}
+
+/* дно коробки */
+.box-in {
+  position: absolute;
+  inset: 1.81vw;
+  border-radius: 0.28vw;
+  background: radial-gradient(90% 80% at 40% 30%, #D9EFE8, #B8DCD2 70%, #9CC9BC);
+  box-shadow: inset 0 0 4.86vw rgba(43, 20, 13, .55), inset 0 0 0.83vw rgba(43, 20, 13, .5);
+}
+
+
+.obj {
+  position: absolute;
+  transform: rotate(var(--r, 0deg));
+  filter: drop-shadow(0 0.42vw 0.42vw rgba(30, 15, 8, .35)) drop-shadow(0 0.97vw 1.25vw rgba(30, 15, 8, .18));
+}
+
+.obj svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* подпись, которая появляется под вещью */
+.cap {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: 1.25vw;
+  transform: translateX(-50%) rotate(-3deg);
+  opacity: 0;
+  background: #F6F3EC;
+  padding: 0.42vw 0.97vw;
+  font: 500 1.67vw/1 Caveat, cursive;
+  white-space: nowrap;
+  color: #141010;
+  box-shadow: 0 0.28vw 0.69vw rgba(0, 0, 0, .2);
+  pointer-events: none;
+}
+
+/* письмо в конверте */
+.env {
+  left: 2.78vw;
+  top: 8.33vw;
+  width: 25vw;
+  height: 16.67vw;
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: #5B2F1E;
+  border-radius: 0.21vw;
+}
+
+.let {
+  position: absolute;
+  left: 1.39vw;
+  top: 0.69vw;
+  width: 22.22vw;
+  height: 15.28vw;
+  padding: 1.53vw 1.67vw;
+  box-sizing: border-box;
+  font: 500 1.6vw/1.25 Caveat, cursive;
+  color: #2B140D;
+}
+
+.env-front {
+  position: absolute;
+  inset: 0;
+  background: #8A5A3A;
+  clip-path: polygon(0 34%, 50% 70%, 100% 34%, 100% 100%, 0 100%);
+  border-radius: 0.21vw;
+}
+
+.env-fold {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 34%, 50% 70%, 100% 34%, 100% 36%, 50% 72%, 0 36%);
+  background: rgba(0, 0, 0, .25);
+}
+
+.env-seal {
+  position: absolute;
+  left: 10.83vw;
+  top: 9.72vw;
+  width: 3.33vw;
+  height: 3.33vw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #C4EFE3, #5FBFAE 60%, #2E7F72);
+  box-shadow: 0 0.21vw 0.42vw rgba(0, 0, 0, .35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1E4F47;
+  font: 400 1.53vw/1 'Pinyon Script', cursive;
+}
+
+.cassette {
+  left: 32.64vw;
+  top: 2.78vw;
+  width: 22.22vw;
+  height: 13.89vw;
+}
+
+.key {
+  left: 59.72vw;
+  top: 4.86vw;
+  width: 20.83vw;
+  height: 7.64vw;
+}
+
+/* фото с катка */
+.katok {
+  left: 61.81vw;
+  top: 18.06vw;
+  width: 18.75vw;
+  height: 22.22vw;
+}
+
+.katok-frame {
+  width: 100%;
+  height: 100%;
+  background: #F6F3EC;
+  padding: 0.83vw 0.83vw 4.03vw;
+  box-sizing: border-box;
+}
+
+/* фото целиком влезает в рамку, по бокам белый фон */
+.katok-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.katok-caption {
+  position: absolute;
+  left: 1.11vw;
+  bottom: 1.11vw;
+  font: 500 1.81vw/1 Caveat, cursive;
+  color: #2B140D;
+}
+
+.katok-tape {
+  position: absolute;
+  left: 6.25vw;
+  top: -0.97vw;
+  width: 6.25vw;
+  height: 1.81vw;
+  background: rgba(166, 227, 211, .8);
+  transform: rotate(-4deg);
+}
+
+/* лента из 4 кадров */
+.strip4 {
+  left: 4.17vw;
+  top: 29.17vw;
+  width: 9.03vw;
+  height: 32.64vw;
+}
+
+.strip4-in {
+  width: 100%;
+  height: 100%;
+  background: #F6F3EC;
+  padding: 0.69vw;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.56vw;
+}
+
+/* 4 фото в ленте */
+.strip4-in img {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+}
+
+.candy {
+  width: 17.36vw;
+  height: 8.33vw;
+}
+
+.candy-1 {
+  left: 18.75vw;
+  top: 29.86vw;
+}
+
+.candy-2 {
+  left: 41.67vw;
+  top: 52.78vw;
+}
+
+/* засушенный цветок */
+.flower {
+  left: 38.89vw;
+  top: 20.14vw;
+  width: 15.97vw;
+  height: 22.92vw;
+}
+
+.flower-paper {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
+}
+
+.flower svg {
+  position: absolute;
+  inset: 0;
+}
+
+.flower-tape {
+  position: absolute;
+  left: 5.56vw;
+  top: 16.53vw;
+  width: 5.28vw;
+  height: 1.53vw;
+  background: rgba(166, 227, 211, .8);
+  transform: rotate(8deg);
+}
+
+.flower-label {
+  position: absolute;
+  left: 1.11vw;
+  bottom: 0.83vw;
+  font: 500 0.76vw/1 'JetBrains Mono', monospace;
+  letter-spacing: .1em;
+  color: #5B2F1E;
+}
+
+/* кольцо */
+.ring {
+  left: 25vw;
+  top: 44.44vw;
+  width: 8.33vw;
+  height: 8.33vw;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+}
+
+.ring-gem {
+  position: absolute;
+  left: 2.64vw;
+  top: 2px;
+  width: 3.06vw;
+  height: 3.06vw;
+}
+
+/* билет */
+.ticket {
+  left: 58.33vw;
+  top: 45.83vw;
+  width: 17.36vw;
+  height: 7.64vw;
+}
+
+.ticket-in {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.ticket-main {
+  flex: 1;
+  background: #5B2F1E;
+  color: #A6E3D3;
+  padding: 0.97vw 1.11vw;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0.42vw 0 0 0.42vw;
+}
+
+.ticket-row {
+  font: 500 0.69vw/1 'JetBrains Mono', monospace;
+  letter-spacing: .16em;
+}
+
+.ticket-film {
+  font: italic 400 1.94vw/1 'Playfair Display', serif;
+}
+
+.ticket-stub {
+  width: 3.75vw;
+  background: #5B2F1E;
+  border-left: 2px dashed #A6E3D3;
+  border-radius: 0 0.42vw 0.42vw 0;
+  color: #A6E3D3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 1.39vw/1 'JetBrains Mono', monospace;
+  writing-mode: vertical-rl;
+}
+
+/* чек */
+.receipt {
+  left: 77.08vw;
+  top: 41.67vw;
+  width: 8.33vw;
+  height: 25vw;
+}
+
+.receipt-in {
+  width: 100%;
+  height: 100%;
+  background: #FBFAF7;
+  padding: 1.11vw 0.83vw;
+  box-sizing: border-box;
+  font: 500 0.69vw/1.7 'JetBrains Mono', monospace;
+  color: #2B140D;
+  /* зубчики снизу */
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 92% 100%, 84% 96%, 76% 100%, 68% 96%, 60% 100%, 52% 96%, 44% 100%, 36% 96%, 28% 100%, 20% 96%, 12% 100%, 4% 96%, 0 100%);
+}
+
+/* голосовое в коробке */
+.voice-mini {
+  left: 16.67vw;
+  top: 61.11vw;
+  width: 26.39vw;
+  height: 5.69vw;
+}
+
+.voice-mini-in {
+  width: 100%;
+  height: 100%;
+  border-radius: 2.85vw;
+  background: #141010;
+  color: #A6E3D3;
+  display: flex;
+  align-items: center;
+  gap: 1.11vw;
+  padding: 0 1.53vw;
+  box-sizing: border-box;
+}
+
+.play {
+  width: 3.06vw;
+  height: 3.06vw;
+  border-radius: 50%;
+  background: #A6E3D3;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play svg {
+  width: 1.11vw;
+  height: 1.25vw;
+  fill: #141010;
+}
+
+.voice-mini .wave {
+  height: 2.78vw;
+}
+
+.time {
+  font: 500 0.83vw/1 'JetBrains Mono', monospace;
+}
+
+/* звуковая волна из палочек */
+.wave {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 0.21vw;
+}
+
+.wave span {
+  flex: none;
+  display: block;
+  width: 0.28vw;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.spread {
+  position: relative;
+  height: auto;
+  padding: 4.17vw 3.33vw 0;
+  box-sizing: border-box;
+}
+
+/* заголовок альбома на всю ширину */
+.spread-title {
+  font: 400 12.92vw/1 'Great Vibes', cursive;
+  color: #5B2F1E;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pages {
+  position: relative;
+  margin-top: 3.47vw;
+  height: 59.72vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.67vw;
+}
+
+.page-left,
+.page-right {
+  position: relative;
+}
+
+.page-left {
+  box-shadow: 0 2.08vw 4.17vw rgba(43, 20, 13, .18), inset -2.78vw 0 3.47vw -2.08vw rgba(58, 30, 21, .25);
+}
+
+.page-right {
+  box-shadow: 0 2.08vw 4.17vw rgba(43, 20, 13, .18), inset 2.78vw 0 3.47vw -2.08vw rgba(58, 30, 21, .25);
+}
+
+/* фото с двумя парнями */
+.turn-photo {
+  position: absolute;
+  left: 6.94vw;
+  top: 7.08vw;
+  width: 29.17vw;
+  height: 23.33vw;
+  background: #fff;
+  padding: 0.83vw;
+  box-sizing: border-box;
+  box-shadow: 0 0.69vw 1.67vw rgba(43, 20, 13, .25);
+  transform: rotate(2deg);
+  display: flex;
+  justify-content: center;
+  gap: 1.67vw;
+}
+
+/* один кадр из ленты boy-turn.jpg, всего кадров 7 */
+.boy {
+  height: 100%;
+  aspect-ratio: 200 / 632;
+  background: url("../images/boy-turn.jpg") 0 0 / 100% 700%;
+}
+
+.snow-caption {
+  position: absolute;
+  left: 6.25vw;
+  top: 35.42vw;
+  font: 500 2.78vw/1.1 Caveat, cursive;
+  color: #3A1E15;
+  transform: rotate(-2deg);
+}
+
+/* фото, которое переворачивается */
+.flip {
+  position: absolute;
+  left: 6.25vw;
+  top: 41.67vw;
+  width: 15.28vw;
+  height: 15.28vw;
+  transform: rotate(-6deg);
+  perspective: 62.5vw;
+}
+
+.flip-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: #fff;
+  padding: 0.69vw;
+  box-sizing: border-box;
+  box-shadow: 0 0.56vw 1.39vw rgba(43, 20, 13, .2);
+}
+
+/* варежки: 2 кадра в картинке mittens.jpg */
+.mittens {
+  width: 100%;
+  height: 100%;
+  background: url("../images/mittens.jpg") 0 0 / 100% 200%;
+}
+
+.back {
+  transform: rotateY(180deg);
+  background: #141010;
+  color: #A6E3D3;
+  padding: 1.53vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 0.56vw 1.39vw rgba(43, 20, 13, .3);
+}
+
+.back-num {
+  font: 500 0.76vw/1.4 'JetBrains Mono', monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.back-text {
+  font: 500 2.36vw/1 Caveat, cursive;
+}
+
+.tape-a {
+  position: absolute;
+  left: 4.86vw;
+  top: 40.97vw;
+  width: 6.25vw;
+  height: 1.81vw;
+  background: rgba(166, 227, 211, .75);
+  transform: rotate(-32deg);
+}
+
+/* две бирки */
+.lift {
+  position: absolute;
+  padding: 0.69vw 1.11vw;
+  font: 500 0.83vw/1 'JetBrains Mono', monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.lift-1 {
+  left: 23.61vw;
+  top: 44.44vw;
+  background: #3A1E15;
+  color: #A6E3D3;
+  transform: rotate(4deg);
+}
+
+.lift-2 {
+  left: 26.39vw;
+  top: 48.61vw;
+  background: #A6E3D3;
+  color: #3A1E15;
+  transform: rotate(-7deg);
+}
+
+/* портрет с камушками */
+.gems {
+  position: absolute;
+  left: 4.17vw;
+  top: 4.86vw;
+  width: 36.11vw;
+  height: 44.44vw;
+  background: #fff;
+  padding: 0.97vw 0.97vw 4.86vw;
+  box-sizing: border-box;
+  box-shadow: 0 0.97vw 2.08vw rgba(43, 20, 13, .22);
+  transform: rotate(-1.5deg);
+}
+
+.gems-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* фото пары: 5 кадров в картинке couple.jpg */
+.couple {
+  width: 100%;
+  height: 100%;
+  background: url("../images/couple.jpg") 0 0 / 100% 500%;
+}
+
+.gem-in {
+  position: absolute;
+}
+
+.gem-in .gem {
+  width: 100%;
+  height: 100%;
+}
+
+.gems-caption {
+  position: absolute;
+  left: 1.25vw;
+  bottom: 1.39vw;
+  font: 500 2.22vw/1 Caveat, cursive;
+}
+
+.tape-b {
+  position: absolute;
+  right: 3.47vw;
+  top: 3.47vw;
+  width: 7.64vw;
+  height: 1.94vw;
+  background: rgba(166, 227, 211, .75);
+  transform: rotate(28deg);
+}
+
+/* круглая наклейка и звёздочка */
+.sticker {
+  position: absolute;
+  right: 4.86vw;
+  bottom: 4.17vw;
+  width: 8.33vw;
+  height: 8.33vw;
+  border-radius: 50%;
+  background: #5B2F1E;
+  color: #A6E3D3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font: 400 2.36vw/.9 'Pinyon Script', cursive;
+  box-shadow: 0 0.42vw 0.97vw rgba(0, 0, 0, .25);
+}
+
+.sticker-star {
+  position: absolute;
+  right: 13.89vw;
+  bottom: 6.25vw;
+  width: 4.86vw;
+  height: 4.86vw;
+  background: #141010;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+/* кольца альбома */
+.rings {
+  position: absolute;
+  left: 50%;
+  top: -1.25vw;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8.33vw;
+  z-index: 2;
+}
+
+.rings span {
+  display: block;
+  width: 3.19vw;
+  height: 3.19vw;
+  border-radius: 50%;
+  border: 0.42vw solid #B8C3C7;
+  box-sizing: border-box;
+  box-shadow: 0 2px 0.28vw rgba(0, 0, 0, .3);
+}
+
+
+/* голосовые */
+
+.voices {
+  position: relative;
+  height: 31.25vw;
+  padding: 6.25vw 3.33vw 0;
+  box-sizing: border-box;
+  display: flex;
+  gap: 1.67vw;
+  align-items: flex-start;
+}
+
+.voices-title {
+  width: 22.08vw;
+  flex: none;
+}
+
+.voices-title h2 {
+  font: 400 9.03vw/.85 'Great Vibes', cursive;
+  color: #5B2F1E;
+}
+
+.voices-title p {
+  margin-top: 1.53vw;
+  font: 500 0.76vw/1.5 'JetBrains Mono', monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.voices-list {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.08vw;
+  padding-top: 2.08vw;
+}
+
+.vo {
+  position: relative;
+}
+
+.vo-1 {
+  transform: rotate(-3deg);
+}
+
+.vo-2 {
+  transform: rotate(2deg);
+}
+
+.vo-3 {
+  transform: rotate(-1.5deg);
+}
+
+.vo-pill {
+  height: 8.33vw;
+  border-radius: 4.17vw;
+  display: flex;
+  align-items: center;
+  gap: 1.25vw;
+  padding: 0 1.94vw;
+  box-sizing: border-box;
+  box-shadow: 0 1.39vw 2.78vw rgba(43, 20, 13, .25);
+}
+
+.vo-pill .wave {
+  height: 3.89vw;
+}
+
+.vo-pill .time {
+  font-size: 0.9vw;
+}
+
+.pl {
+  width: 4.44vw;
+  height: 4.44vw;
+  border-radius: 50%;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pl svg {
+  width: 1.39vw;
+  height: 1.67vw;
+}
+
+/* три цвета голосовых */
+.vo-1 .vo-pill {
+  background: #141010;
+  color: #A6E3D3;
+}
+
+.vo-1 .pl {
+  background: #A6E3D3;
+  fill: #141010;
+}
+
+.vo-2 .vo-pill {
+  background: #A6E3D3;
+  color: #141010;
+}
+
+.vo-2 .pl {
+  background: #141010;
+  fill: #A6E3D3;
+}
+
+.vo-3 .vo-pill {
+  background: #5B2F1E;
+  color: #DCE4E8;
+}
+
+.vo-3 .pl {
+  background: #DCE4E8;
+  fill: #5B2F1E;
+}
+
+.vo-from {
+  margin: 0.97vw 0 0 2.08vw;
+  font: 500 0.76vw/1 'JetBrains Mono', monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.tr {
+  margin: 0.97vw 0 0 2.08vw;
+  font: 500 2.08vw/1.15 Caveat, cursive;
+  color: #2B140D;
+}
+
+
+.flashsec {
+  position: relative;
+  height: 69.44vw;
+}
+
+.flash-wood {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 41.67vw;
+  height: 69.44vw;
+}
+
+.flash-text {
+  position: absolute;
+  left: 3.33vw;
+  top: 10.42vw;
+  color: #A6E3D3;
+}
+
+.flash-title {
+  position: relative;
+  height: 15.97vw;
+  width: 62.5vw;
+}
+
+/* слово «вспышка» целиком стоит на дереве */
+.flash-title h2 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font: 400 13.19vw/1 'Great Vibes', cursive;
+  white-space: nowrap;
+  color: #A6E3D3;
+}
+
+.flash-text p {
+  margin-top: 2.78vw;
+  max-width: 27.78vw;
+  font: italic 400 2.08vw/1.2 'Playfair Display', serif;
+}
+
+/* стопка из 5 фото */
+.stack {
+  position: absolute;
+  left: 42.92vw;
+  top: 0;
+  width: 53.75vw;
+  height: 69.44vw;
+}
+
+.pp {
+  position: absolute;
+  background: #fff;
+  padding: 0.83vw;
+  box-sizing: border-box;
+  box-shadow: 0 0.97vw 2.08vw rgba(43, 20, 13, .25);
+}
+
+/* фото в стопке */
+.pp img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.p1 {
+  left: 1.39vw;
+  top: 10.42vw;
+  width: 26.39vw;
+  height: 33.33vw;
+  transform: rotate(-7deg);
+}
+
+.p2 {
+  left: 15.97vw;
+  top: 7.64vw;
+  width: 25vw;
+  height: 31.25vw;
+  transform: rotate(5deg);
+}
+
+.p3 {
+  left: 8.33vw;
+  top: 22.92vw;
+  width: 27.78vw;
+  height: 20.83vw;
+  transform: rotate(-2deg);
+}
+
+.p4 {
+  left: 29.17vw;
+  top: 27.78vw;
+  width: 20.83vw;
+  height: 26.39vw;
+  transform: rotate(9deg);
+}
+
+.p5 {
+  left: 13.89vw;
+  top: 36.11vw;
+  width: 23.61vw;
+  height: 25vw;
+  padding-bottom: 3.89vw;
+  box-shadow: 0 1.25vw 2.5vw rgba(43, 20, 13, .3);
+  transform: rotate(-4deg);
+}
+
+.p5-caption {
+  position: absolute;
+  left: 1.11vw;
+  bottom: 0.83vw;
+  font: 500 1.94vw/1 Caveat, cursive;
+}
+
+.click {
+  position: absolute;
+  left: 11.11vw;
+  top: 34.72vw;
+  padding: 0.69vw 1.11vw;
+  background: #3A1E15;
+  color: #A6E3D3;
+  font: 500 0.83vw/1 'JetBrains Mono', monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transform: rotate(-12deg);
+  z-index: 3;
+}
+
+.stack-dot {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.stack-dot-1 {
+  left: 48.61vw;
+  top: 8.33vw;
+  width: 1.39vw;
+  height: 1.39vw;
+  background: #3A1E15;
+}
+
+.stack-dot-2 {
+  left: 2.08vw;
+  top: 61.11vw;
+  width: 1.11vw;
+  height: 1.11vw;
+  background: #5FBFAE;
+}
+
+
+.booth-sec {
+  position: relative;
+  height: 69.44vw;
+}
+
+.booth-wood {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 54.86vw;
+  height: 69.44vw;
+}
+
+.booth {
+  position: absolute;
+  left: 3.33vw;
+  top: 7.64vw;
+  width: 44.44vw;
+  height: 55.56vw;
+}
+
+.booth-lines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44.44vw;
+  height: 55.56vw;
+}
+
+.booth-name {
+  position: absolute;
+  left: 4.86vw;
+  top: 1.39vw;
+  width: 34.72vw;
+  height: 6.25vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: italic 400 3.33vw/1 'Playfair Display', serif;
+  letter-spacing: .02em;
+  color: #A6E3D3;
+}
+
+.booth-window {
+  position: absolute;
+  left: 8.47vw;
+  top: 10.56vw;
+  width: 15.69vw;
+  height: 31.67vw;
+  overflow: hidden;
+  background: #2B140D;
+}
+
+.booth-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  background: #fff;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, #A6E3D3 0 0.97vw, #8FD6C4 0.97vw 1.53vw, #BDEDE1 1.53vw 2.08vw);
+  box-shadow: inset -0.69vw 0 1.39vw rgba(43, 20, 13, .2);
+  transform-origin: left center;
+}
+
+.booth-out {
+  position: absolute;
+  left: 26.53vw;
+  top: 10.56vw;
+  width: 9.44vw;
+  height: 13.61vw;
+  overflow: hidden;
+}
+
+.strip {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42vw;
+  background: #F6F3EC;
+  padding: 0.56vw;
+  box-sizing: border-box;
+  transform: translateY(-62%);
+}
+
+.strip img {
+  display: block;
+  width: 100%;
+  height: 5.56vw;
+  object-fit: cover;
+}
+
+.count-block {
+  position: absolute;
+  left: 58.75vw;
+  top: 11.81vw;
+  width: 37.92vw;
+}
+
+.count {
+  font: italic 400 18.06vw/.8 'Playfair Display', serif;
+  color: #2E8C7E;
+}
+
+.count span {
+  display: inline-block;
+}
+
+.count-dot1 {
+  color: #141010;
+}
+
+.count-dot2 {
+  color: #5B2F1E;
+}
+
+.count-block h2 {
+  margin-top: 2.78vw;
+  font: italic 400 4.44vw/1 'Playfair Display', serif;
+}
+
+.count-hint {
+  margin-top: 2.5vw;
+  display: flex;
+  gap: 0.69vw;
+  align-items: center;
+  font: 500 0.76vw/1 'JetBrains Mono', monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.count-hint span {
+  width: 0.69vw;
+  height: 0.69vw;
+  border-radius: 50%;
+  background: #2E8C7E;
+}
+
+
+.keep {
+  position: relative;
+  height: 13.89vw;
+  background: #141010;
+  color: #A6E3D3;
+  overflow: hidden;
+}
+
+.keep-mint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 29.17vw;
+  height: 13.89vw;
+  background: radial-gradient(70% 140% at 20% 0%, #C4EFE3, #A6E3D3 60%, #8FD6C4);
+}
+
+
+.keep h2 {
+  position: absolute;
+  left: 3.33vw;
+  top: 1.53vw;
+  font: 400 6.39vw/.85 'Great Vibes', cursive;
+  white-space: nowrap;
+  color: #141010;
+}
+
+.keep h2 span {
+  margin-left: 7.64vw;
+}
+
+
+.mini {
+  position: absolute;
+  top: 2.08vw;
+  width: 7.64vw;
+  height: 9.17vw;
+  background: #F6F3EC;
+  padding: 0.49vw 0.49vw 1.67vw;
+  box-sizing: border-box;
+  box-shadow: 0 0.69vw 1.39vw rgba(0, 0, 0, .3);
+  transform: translateY(13.19vw);
+}
+
+.mini img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.m1 {
+  left: 48.61vw;
+}
+
+.m2 {
+  left: 55.56vw;
+  top: 1.53vw;
+}
+
+.m3 {
+  left: 62.5vw;
+  top: 2.36vw;
+}
+
+.keep-name {
+  position: absolute;
+  right: 3.33vw;
+  bottom: 2.78vw;
+  text-align: right;
+  font: 500 0.83vw/1.6 'JetBrains Mono', monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}

@@ -3,28 +3,553 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Анимация</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Morrow — памятный альбом кабинки воспоминаний: заходи в кабинку, оставь момент, забери плёнку с собой.">
+  <meta name="author" content="Воробьева Виктория, Б26УКИ02">
+  <title>Web.morrow</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <!-- шрифты из Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500&display=swap">
   <link rel="stylesheet" href="stylesheeets/style.css">
 </head>
 
 <body>
-  <div class="cards">
+<div class="page">
 
-    <div class="card">
-      <div class="box">
-        <div class="camera hover"></div>
-      </div>
-      <p>ДЗ анимация по наведению курсора</p>
+  <!-- зерно плёнки поверх всей страницы и два цветных блика -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="leak leak-1" aria-hidden="true"></div>
+  <div class="leak leak-2" aria-hidden="true"></div>
+
+  <!-- ============ 1. ГЛАВНЫЙ ЭКРАН ============ -->
+  <header class="hero">
+    <div class="hero-wood wood"></div>
+    <div class="hero-mint"></div>
+    <div class="hero-dark"></div>
+    <div class="hero-brown"></div>
+
+    <div class="meta">
+      <p class="meta-1">Morrow<br>кабинка воспоминаний</p>
+      <p class="meta-2">памятный альбом<br>№ 001 · зима</p>
+      <p class="meta-3">4 кадра · 1 момент<br>навсегда</p>
     </div>
 
-    <div class="card">
-      <div class="box">
-        <div class="camera infinite"></div>
+    <div class="hero-title">
+      <h1 class="glitch">Morrow</h1>
+      <div class="hero-title-mint glitch" aria-hidden="true">Morrow</div>
+    </div>
+    <div class="album">альбом</div>
+
+    <!-- фото в файлике -->
+    <div class="sleeve sleeve-hero">
+      <div class="ph">
+        <img class="hero-photo" src="images/hero-photo.jpg" alt="Он фотографирует её зимой">
+        <div class="ph-caption">мы были тут — 24.12</div>
       </div>
-      <p>Бесконечная анимация</p>
+      <div class="sheen"></div>
+      <div class="holes">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="tag tag-1"></div>
+      <div class="tag tag-2"></div>
+      <div class="tag tag-3"></div>
     </div>
 
-  </div>
+    <!-- блестящие камушки -->
+    <div class="gem gem-m" style="left: 68.06vw; top: 27.5vw; width: 3.19vw; height: 3.19vw; z-index: 4;"></div>
+    <div class="gem gem-b" style="left: 93.75vw; top: 44.44vw; width: 2.08vw; height: 2.08vw; z-index: 4; animation-delay: -1.1s;"></div>
+    <div class="gem" style="left: 44.44vw; top: 52.78vw; width: 3.89vw; height: 3.89vw; z-index: 4; animation-delay: -2s;"></div>
+    <div class="gem gem-m" style="left: 64.58vw; top: 12.5vw; width: 1.67vw; height: 1.67vw; animation-delay: -1.6s;"></div>
+
+    <span class="dot" style="left: 10.83vw; top: 48.61vw; width: 1.25vw; height: 1.25vw;"></span>
+    <span class="dot dot-mint" style="left: 77.08vw; top: 20.83vw; width: 0.97vw; height: 0.97vw;"></span>
+    <span class="dot" style="left: 51.39vw; top: 66.67vw; width: 1.53vw; height: 1.53vw;"></span>
+
+    <!-- звезда с фото -->
+    <div class="star">
+      <img class="star-photo" src="images/star-photo.jpg" alt="Они обнимаются, сидя на льду">
+    </div>
+
+    <!-- круглая печать -->
+    <div class="seal-wrap">
+      <svg class="seal" viewBox="0 0 230 230" aria-hidden="true">
+        <defs><path id="sealp" d="M115 115m-88 0a88 88 0 1 1 176 0a88 88 0 1 1 -176 0"/></defs>
+        <circle cx="115" cy="115" r="110" fill="none" stroke="#A6E3D3" stroke-width="1.5"/>
+        <circle cx="115" cy="115" r="66" fill="none" stroke="#A6E3D3" stroke-width="1" stroke-dasharray="3 6"/>
+        <text fill="#A6E3D3" font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="5"><textPath href="#sealp">MORROW ✦ КАБИНКА ВОСПОМИНАНИЙ ✦ АЛЬБОМ ✦</textPath></text>
+        <path d="M115 85l6 24 24 6-24 6-6 24-6-24-24-6 24-6z" fill="#A6E3D3"/>
+      </svg>
+    </div>
+
+    <!-- камушки, которые разлетаются, когда наводишь на главный экран -->
+    <div class="burst" aria-hidden="true">
+      <div class="b" style="--x: -18.06vw; --y: -13.89vw;"><div class="gem gem-b" style="width: 2.36vw; height: 2.36vw;"></div></div>
+      <div class="b" style="--x: -22.22vw; --y: 2.78vw;"><div class="gem" style="width: 1.53vw; height: 1.53vw;"></div></div>
+      <div class="b" style="--x: -12.5vw; --y: 15.97vw;"><div class="gem gem-m" style="width: 3.06vw; height: 3.06vw;"></div></div>
+      <div class="b" style="--x: 8.33vw; --y: -20.83vw;"><div class="gem gem-b" style="width: 1.94vw; height: 1.94vw;"></div></div>
+      <div class="b" style="--x: 13.89vw; --y: -8.33vw;"><div class="gem" style="width: 1.25vw; height: 1.25vw;"></div></div>
+      <div class="b" style="--x: -29.17vw; --y: -23.61vw;"><div class="gem gem-m" style="width: 2.78vw; height: 2.78vw;"></div></div>
+      <div class="b" style="--x: -38.89vw; --y: 8.33vw;"><div class="gem gem-b" style="width: 1.81vw; height: 1.81vw;"></div></div>
+      <div class="b" style="--x: -2.78vw; --y: -29.17vw;"><div class="gem" style="width: 2.22vw; height: 2.22vw;"></div></div>
+    </div>
+
+    <p class="hero-text">Заходи в кабинку. Оставь момент. Забери плёнку с собой.</p>
+  </header>
+
+  <main>
+
+    <!-- ============ 2. БЕГУЩАЯ ПЛЁНКА ============ -->
+    <section class="film" aria-label="Кадры из кабинки">
+      <div class="film-holes film-holes-top"></div>
+      <div class="film-holes film-holes-bottom"></div>
+      <div class="track">
+        <div class="flick"><img src="images/film-1.jpg" alt="Парные свитера с оленями"></div>
+        <div class="flick"><img src="images/film-2.jpg" alt="Надеваем свитера"></div>
+        <div class="flick"><img src="images/film-3.jpg" alt="Смеёмся в свитерах"></div>
+        <div class="flick"><img src="images/film-4.jpg" alt="Дурачимся"></div>
+        <div class="flick"><img src="images/film-5.jpg" alt="Поцелуй"></div>
+        <div class="flick"><img src="images/film-6.jpg" alt="Собака нюхает ёлочный шар"></div>
+        <!-- те же 6 кадров ещё раз, чтобы лента ехала без разрыва -->
+        <div class="flick"><img src="images/film-1.jpg" alt="Парные свитера с оленями"></div>
+        <div class="flick"><img src="images/film-2.jpg" alt="Надеваем свитера"></div>
+        <div class="flick"><img src="images/film-3.jpg" alt="Смеёмся в свитерах"></div>
+        <div class="flick"><img src="images/film-4.jpg" alt="Дурачимся"></div>
+        <div class="flick"><img src="images/film-5.jpg" alt="Поцелуй"></div>
+        <div class="flick"><img src="images/film-6.jpg" alt="Собака нюхает ёлочный шар"></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. КОРОБКА С ВОСПОМИНАНИЯМИ ============ -->
+    <section class="memory wood">
+      <div class="memory-head">
+        <h2>коробка воспоминаний</h2>
+        <span>наведи на вещь —<br>достань из коробки</span>
+      </div>
+
+      <div class="box">
+        <div class="box-in">
+
+          <!-- письмо в конверте -->
+          <div class="obj env" style="--r: -6deg;">
+            <div class="env-back"></div>
+            <div class="let paper">Если ты это читаешь — значит, мы снова открыли коробку. Помнишь, как мы ждали первый снег?</div>
+            <div class="env-front"></div>
+            <div class="env-fold"></div>
+            <div class="env-seal">M</div>
+            <span class="cap">письмо самой себе</span>
+          </div>
+
+          <!-- кассета -->
+          <div class="obj cassette" style="--r: 4deg;">
+            <svg viewBox="0 0 320 200" aria-hidden="true">
+              <rect x="0" y="0" width="320" height="200" rx="12" fill="#141010"/>
+              <rect x="0" y="0" width="320" height="200" rx="12" fill="none" stroke="#3a3330" stroke-width="2"/>
+              <rect x="18" y="16" width="284" height="112" rx="6" fill="#A6E3D3"/>
+              <path d="M30 104h260" stroke="#5B2F1E" stroke-width="1"/>
+              <rect x="18" y="16" width="284" height="20" rx="6" fill="#5B2F1E"/>
+              <text x="30" y="31" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2" fill="#A6E3D3">A · MORROW · 60</text>
+              <text x="34" y="66" font-family="Caveat, cursive" font-size="28" fill="#141010">зима '26 — для тебя</text>
+              <rect x="92" y="72" width="136" height="44" rx="22" fill="#2B140D" stroke="#555" stroke-width="2"/>
+              <path d="M128 94 C150 82 170 82 192 94" stroke="#6E3B26" stroke-width="10" fill="none"/>
+              <g class="reel"><circle cx="124" cy="94" r="17" fill="#F6F3EC"/><circle cx="124" cy="94" r="7" fill="#141010"/><path d="M124 79v6M124 103v6M109 94h6M133 94h6M113 83l4 4M131 101l4 4M135 83l-4 4M113 105l4-4" stroke="#141010" stroke-width="2.5"/></g>
+              <g class="reel"><circle cx="196" cy="94" r="17" fill="#F6F3EC"/><circle cx="196" cy="94" r="7" fill="#141010"/><path d="M196 79v6M196 103v6M181 94h6M205 94h6M185 83l4 4M203 101l4 4M207 83l-4 4M185 105l4-4" stroke="#141010" stroke-width="2.5"/></g>
+              <path d="M66 200 L86 150 H234 L254 200Z" fill="#26201e"/>
+              <circle cx="110" cy="176" r="6" fill="#141010"/><circle cx="210" cy="176" r="6" fill="#141010"/>
+              <circle cx="14" cy="14" r="4" fill="#4a4340"/><circle cx="306" cy="14" r="4" fill="#4a4340"/><circle cx="14" cy="186" r="4" fill="#4a4340"/><circle cx="306" cy="186" r="4" fill="#4a4340"/>
+            </svg>
+            <span class="cap">наш плейлист той зимы</span>
+          </div>
+
+          <!-- ключ -->
+          <div class="obj key" style="--r: -16deg;">
+            <svg viewBox="0 0 300 110" aria-hidden="true">
+              <defs><linearGradient id="br1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DFA8"/><stop offset=".42" stop-color="#C9A45C"/><stop offset=".55" stop-color="#7E5E2C"/><stop offset=".8" stop-color="#B8934F"/><stop offset="1" stop-color="#E2C88A"/></linearGradient></defs>
+              <path fill-rule="evenodd" d="M55 13a42 42 0 1 0 .1 0Z M55 35a20 20 0 1 0 .1 0Z" fill="url(#br1)"/>
+              <path d="M55 20a35 35 0 0 1 30 18" stroke="#FFF6D8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+              <rect x="92" y="44" width="22" height="22" rx="4" fill="url(#br1)"/>
+              <rect x="112" y="49" width="160" height="12" rx="6" fill="url(#br1)"/>
+              <path d="M232 60h40v36h-10v-14h-8v14h-10v-22h-12z" fill="url(#br1)"/>
+              <path d="M118 52h150" stroke="#FFF6D8" stroke-width="2" opacity=".7" stroke-linecap="round"/>
+              <path d="M30 30 C10 0 -10 40 8 60" stroke="#A6E3D3" stroke-width="5" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span class="cap">ключ от дачи</span>
+          </div>
+
+          <!-- фото с катка -->
+          <div class="obj katok" style="--r: 7deg;">
+            <div class="katok-frame">
+              <img class="katok-photo" src="images/katok.jpg" alt="Мы на катке">
+            </div>
+            <div class="katok-caption">каток · 27.12</div>
+            <div class="katok-tape"></div>
+            <span class="cap">первый раз на коньках</span>
+          </div>
+
+          <!-- лента из 4 кадров -->
+          <div class="obj strip4" style="--r: -3deg;">
+            <div class="strip4-in">
+              <img src="images/strip-1.jpg" alt="Коньки">
+              <img src="images/strip-2.jpg" alt="Поцелуй">
+              <img src="images/strip-3.jpg" alt="Два какао">
+              <img src="images/strip-4.jpg" alt="Чмоки">
+            </div>
+            <span class="cap">лента из кабинки</span>
+          </div>
+
+          <!-- две конфеты -->
+          <div class="obj candy candy-1" style="--r: 12deg;">
+            <svg class="foil" viewBox="0 0 250 120" aria-hidden="true">
+              <defs><linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ED9C8"/><stop offset=".3" stop-color="#5FBFAE"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#C4EFE3"/><stop offset="1" stop-color="#2E7F72"/></linearGradient></defs>
+              <path d="M70 42 L14 8 L26 34 L4 50 L24 62 L6 84 L26 92 L14 114 L70 80Z" fill="url(#f1)"/>
+              <path d="M14 8L60 50M4 50L62 58M6 84L62 66M14 114L64 74" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+              <path d="M180 42 L236 8 L224 34 L246 50 L226 62 L244 84 L224 92 L236 114 L180 80Z" fill="url(#f1)"/>
+              <path d="M236 8L190 50M246 50L188 58M244 84L188 66M236 114L186 74" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+              <rect x="62" y="30" width="126" height="62" rx="30" fill="url(#f1)"/>
+              <rect x="62" y="30" width="126" height="62" rx="30" fill="none" stroke="#fff" stroke-opacity=".5"/>
+              <text x="125" y="72" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="30" fill="#2B140D">Morrow</text>
+              <path d="M78 40h90" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="cap">фантик от «Морозной»</span>
+          </div>
+
+          <div class="obj candy candy-2" style="--r: -22deg;">
+            <svg class="foil" viewBox="0 0 250 120" aria-hidden="true">
+              <defs><linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08A62"/><stop offset=".3" stop-color="#5B2F1E"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E8CF96"/><stop offset="1" stop-color="#2B140D"/></linearGradient></defs>
+              <path d="M70 42 L14 8 L26 34 L4 50 L24 62 L6 84 L26 92 L14 114 L70 80Z" fill="url(#f2)"/>
+              <path d="M14 8L60 50M4 50L62 58M6 84L62 66M14 114L64 74" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+              <path d="M180 42 L236 8 L224 34 L246 50 L226 62 L244 84 L224 92 L236 114 L180 80Z" fill="url(#f2)"/>
+              <path d="M236 8L190 50M246 50L188 58M244 84L188 66M236 114L186 74" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+              <rect x="62" y="30" width="126" height="62" rx="30" fill="url(#f2)"/>
+              <rect x="62" y="30" width="126" height="62" rx="30" fill="none" stroke="#fff" stroke-opacity=".5"/>
+              <text x="125" y="72" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="30" fill="#F6F3EC">Morrow</text>
+              <path d="M78 40h90" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="cap">конфета из Нового года</span>
+          </div>
+
+          <!-- засушенный цветок -->
+          <div class="obj flower" style="--r: -10deg;">
+            <div class="flower-paper paper"></div>
+            <svg class="fl" viewBox="0 0 230 330" aria-hidden="true">
+              <path d="M118 300 C112 240 122 180 112 110" stroke="#6E5A3A" stroke-width="3" fill="none"/>
+              <path d="M116 230 C80 220 64 196 70 176 C96 182 112 200 116 230Z" fill="#7FA89A"/>
+              <path d="M116 230 C96 210 84 196 70 176" stroke="#5E8577" stroke-width="1.2" fill="none"/>
+              <path d="M114 190 C150 178 168 154 160 136 C136 144 118 164 114 190Z" fill="#8DB5A7"/>
+              <path d="M114 190 C134 170 148 152 160 136" stroke="#5E8577" stroke-width="1.2" fill="none"/>
+              <g transform="translate(112 100)">
+                <ellipse rx="16" ry="34" cy="-30" fill="#E9DCCB" transform="rotate(0)"/>
+                <ellipse rx="16" ry="34" cy="-30" fill="#E2D2BE" transform="rotate(72)"/>
+                <ellipse rx="16" ry="34" cy="-30" fill="#EADFCF" transform="rotate(144)"/>
+                <ellipse rx="16" ry="34" cy="-30" fill="#DDCBB4" transform="rotate(216)"/>
+                <ellipse rx="16" ry="34" cy="-30" fill="#E6D8C5" transform="rotate(288)"/>
+                <circle r="13" fill="#8A5A3A"/><circle r="6" fill="#5B2F1E"/>
+                <circle cx="-6" cy="-5" r="2" fill="#C08A62"/><circle cx="5" cy="4" r="2" fill="#C08A62"/>
+              </g>
+            </svg>
+            <div class="flower-tape"></div>
+            <div class="flower-label">ГЕРБАРИЙ · 12.02</div>
+            <span class="cap">из твоего букета</span>
+          </div>
+
+          <!-- кольцо -->
+          <div class="obj ring" style="--r: 0deg;">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs><linearGradient id="br2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DFA8"/><stop offset=".42" stop-color="#C9A45C"/><stop offset=".55" stop-color="#7E5E2C"/><stop offset=".8" stop-color="#B8934F"/><stop offset="1" stop-color="#E2C88A"/></linearGradient></defs>
+              <circle cx="60" cy="66" r="42" fill="none" stroke="url(#br2)" stroke-width="10"/>
+              <path d="M28 50 A40 40 0 0 1 60 26" stroke="#FFF6D8" stroke-width="3" fill="none" opacity=".8"/>
+            </svg>
+            <img class="ring-gem" src="images/gem-mint.png" alt="">
+            <span class="cap">кольцо с ярмарки</span>
+          </div>
+
+          <!-- билет в кино -->
+          <div class="obj ticket" style="--r: 9deg;">
+            <div class="ticket-in">
+              <div class="ticket-main">
+                <span class="ticket-row">РЯД 7 · МЕСТО 12</span>
+                <span class="ticket-film">«Ирония судьбы»</span>
+              </div>
+              <div class="ticket-stub">№07</div>
+            </div>
+            <span class="cap">наш первый фильм</span>
+          </div>
+
+          <!-- чек из кофейни -->
+          <div class="obj receipt" style="--r: -5deg;">
+            <div class="receipt-in">КОФЕЙНЯ<br>«СНЕГ»<br>— — — — —<br>КАКАО ×2<br>…… 380<br>ЭКЛЕР ×1<br>…… 210<br>— — — — —<br>ИТОГО 590<br><br>31.12.26<br>23:41<br><br>СПАСИБО!</div>
+            <span class="cap">какао перед боем курантов</span>
+          </div>
+
+          <!-- голосовое сообщение -->
+          <div class="obj voice-mini" style="--r: 2deg;">
+            <div class="voice-mini-in">
+              <span class="play"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1l13 8-13 8z"/></svg></span>
+              <div class="wave">
+                <span style="height: 33%"></span><span style="height: 38%"></span><span style="height: 23%"></span><span style="height: 73%"></span>
+                <span style="height: 45%"></span><span style="height: 53%"></span><span style="height: 25%"></span><span style="height: 20%"></span>
+                <span style="height: 20%"></span><span style="height: 15%"></span><span style="height: 45%"></span><span style="height: 58%"></span>
+                <span style="height: 38%"></span><span style="height: 78%"></span><span style="height: 75%"></span><span style="height: 18%"></span>
+                <span style="height: 33%"></span><span style="height: 55%"></span><span style="height: 58%"></span><span style="height: 43%"></span>
+                <span style="height: 35%"></span><span style="height: 75%"></span><span style="height: 28%"></span><span style="height: 80%"></span>
+                <span style="height: 23%"></span><span style="height: 35%"></span><span style="height: 30%"></span><span style="height: 15%"></span>
+                <span style="height: 80%"></span><span style="height: 65%"></span><span style="height: 78%"></span><span style="height: 35%"></span>
+                <span style="height: 78%"></span><span style="height: 35%"></span><span style="height: 30%"></span><span style="height: 28%"></span>
+              </div>
+              <span class="time">0:42</span>
+            </div>
+            <span class="cap">голосовое: «с новым годом!»</span>
+          </div>
+
+          <!-- маленькие камушки на дне коробки -->
+          <img class="obj box-gem" src="images/gem.png" alt="" style="left: 36.11vw; top: 44.44vw; width: 2.36vw; height: 2.36vw; --r: 0deg;">
+          <img class="obj box-gem" src="images/gem-mint.png" alt="" style="left: 56.94vw; top: 40.97vw; width: 1.81vw; height: 1.81vw; --r: 0deg;">
+          <img class="obj box-gem" src="images/gem.png" alt="" style="left: 81.94vw; top: 2.78vw; width: 2.08vw; height: 2.08vw; --r: 0deg;">
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. АЛЬБОМ ============ -->
+    <section class="spread">
+      <h2 class="spread-title">наш памятный альбом</h2>
+
+      <div class="pages">
+        <!-- левая страница -->
+        <div class="page-left paper">
+          <!-- фото: два парня крутятся в разные стороны -->
+          <div class="turn-photo">
+            <div class="boy"></div>
+            <div class="boy boy-2"></div>
+          </div>
+
+          <div class="snow-caption">первый снег и наш первый кадр</div>
+
+          <!-- фото переворачивается -->
+          <div class="flip">
+            <div class="flip-in">
+              <div class="face">
+                <div class="mittens"></div>
+              </div>
+              <div class="face back">
+                <span class="back-num">оборот · 017</span>
+                <span class="back-text">не отпускай мою руку</span>
+              </div>
+            </div>
+          </div>
+          <div class="tape-a"></div>
+
+          <div class="lift lift-1">кадр № 017</div>
+          <div class="lift lift-2">20:41 · −8°</div>
+        </div>
+
+        <!-- правая страница -->
+        <div class="page-right paper">
+          <div class="gems">
+            <div class="gems-photo">
+              <div class="couple"></div>
+              <div class="gem-in" style="left: 20.42vw; top: 30.97vw; width: 3.61vw; height: 3.61vw; animation-delay: -2.31s;"><div class="gem gem-m"></div></div>
+              <div class="gem-in" style="left: 7.08vw; top: 29.1vw; width: 2.08vw; height: 2.08vw; animation-delay: -0.69s;"><div class="gem gem-b"></div></div>
+              <div class="gem-in" style="left: 22.92vw; top: 22.36vw; width: 3.61vw; height: 3.61vw; animation-delay: -4.15s;"><div class="gem"></div></div>
+              <div class="gem-in" style="left: 16.39vw; top: 22.08vw; width: 1.53vw; height: 1.53vw; animation-delay: -3s;"><div class="gem"></div></div>
+              <div class="gem-in" style="left: 19.65vw; top: 3.47vw; width: 1.53vw; height: 1.53vw; animation-delay: -0.46s;"><div class="gem gem-b"></div></div>
+              <div class="gem-in" style="left: 22.71vw; top: 1.6vw; width: 1.81vw; height: 1.81vw; animation-delay: -5.54s;"><div class="gem gem-b"></div></div>
+              <div class="gem-in" style="left: 2.64vw; top: 3.06vw; width: 1.53vw; height: 1.53vw; animation-delay: -3.46s;"><div class="gem"></div></div>
+              <div class="gem-in" style="left: 12.15vw; top: 16.18vw; width: 3.61vw; height: 3.61vw; animation-delay: -1.85s;"><div class="gem gem-b"></div></div>
+              <div class="gem-in" style="left: 18.96vw; top: 8.82vw; width: 2.08vw; height: 2.08vw; animation-delay: -2.54s;"><div class="gem gem-b"></div></div>
+              <div class="gem-in" style="left: 25.69vw; top: 18.61vw; width: 1.53vw; height: 1.53vw; animation-delay: -0s;"><div class="gem gem-m"></div></div>
+              <div class="gem-in" style="left: 2.99vw; top: 8.19vw; width: 1.25vw; height: 1.25vw; animation-delay: -3.69s;"><div class="gem gem-m"></div></div>
+              <div class="gem-in" style="left: 30.63vw; top: 21.18vw; width: 1.53vw; height: 1.53vw; animation-delay: -0.23s;"><div class="gem gem-m"></div></div>
+              <div class="gem-in" style="left: 1.11vw; top: 0.56vw; width: 1.53vw; height: 1.53vw; animation-delay: -5.31s;"><div class="gem"></div></div>
+              <div class="gem-in" style="left: 2.36vw; top: 17.22vw; width: 2.08vw; height: 2.08vw; animation-delay: -5.77s;"><div class="gem gem-m"></div></div>
+              <div class="gem-in" style="left: 15.42vw; top: 3.12vw; width: 3.19vw; height: 3.19vw; animation-delay: -3.23s;"><div class="gem gem-b"></div></div>
+              <div class="gem-in" style="left: 28.19vw; top: 24.51vw; width: 2.08vw; height: 2.08vw; animation-delay: -2.77s;"><div class="gem gem-m"></div></div>
+              <div class="gem-in" style="left: 3.61vw; top: 11.6vw; width: 2.78vw; height: 2.78vw; animation-delay: -4.85s;"><div class="gem gem-m"></div></div>
+              <div class="gem-in" style="left: 15.07vw; top: 8.89vw; width: 1.25vw; height: 1.25vw; animation-delay: -3.92s;"><div class="gem"></div></div>
+              <div class="gem-in" style="left: 25.62vw; top: 4.1vw; width: 2.08vw; height: 2.08vw; animation-delay: -1.15s;"><div class="gem"></div></div>
+              <div class="gem-in" style="left: 17.08vw; top: 35.14vw; width: 1.25vw; height: 1.25vw; animation-delay: -1.38s;"><div class="gem"></div></div>
+              <div class="gem-in" style="left: 16.46vw; top: 18.61vw; width: 2.08vw; height: 2.08vw; animation-delay: -5.08s;"><div class="gem"></div></div>
+              <div class="gem-in" style="left: 15.42vw; top: 27.78vw; width: 1.81vw; height: 1.81vw; animation-delay: -4.38s;"><div class="gem"></div></div>
+              <div class="gem-in" style="left: 10.14vw; top: 22.15vw; width: 1.25vw; height: 1.25vw; animation-delay: -1.62s;"><div class="gem"></div></div>
+              <div class="gem-in" style="left: 7.15vw; top: 14.51vw; width: 2.08vw; height: 2.08vw; animation-delay: -2.08s;"><div class="gem gem-b"></div></div>
+              <div class="gem-in" style="left: 1.04vw; top: 21.88vw; width: 2.08vw; height: 2.08vw; animation-delay: -0.92s;"><div class="gem gem-m"></div></div>
+              <div class="gem-in" style="left: 31.32vw; top: 27.99vw; width: 1.81vw; height: 1.81vw; animation-delay: -4.62s;"><div class="gem"></div></div>
+            </div>
+            <div class="gems-caption">ты сияла — 31.12</div>
+          </div>
+
+          <div class="tape-b"></div>
+          <div class="peel sticker">Morrow<br>31.12</div>
+          <div class="peel sticker-star"></div>
+        </div>
+
+        <!-- кольца альбома посередине -->
+        <div class="rings">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. ГОЛОСОВЫЕ ============ -->
+    <section class="voices">
+      <div class="voices-title">
+        <h2>голоса</h2>
+        <p>голоса тоже хранятся в альбоме · наведи</p>
+      </div>
+
+      <div class="voices-list">
+        <div class="vo vo-1">
+          <div class="vo-pill">
+            <span class="pl"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1l13 8-13 8z"/></svg></span>
+            <div class="wave">
+              <span style="height: 48%"></span><span style="height: 46%"></span><span style="height: 86%"></span><span style="height: 55%"></span>
+              <span style="height: 23%"></span><span style="height: 82%"></span><span style="height: 52%"></span><span style="height: 89%"></span>
+              <span style="height: 57%"></span><span style="height: 71%"></span><span style="height: 41%"></span><span style="height: 34%"></span>
+              <span style="height: 41%"></span><span style="height: 68%"></span><span style="height: 45%"></span><span style="height: 23%"></span>
+              <span style="height: 77%"></span><span style="height: 48%"></span><span style="height: 14%"></span><span style="height: 46%"></span>
+              <span style="height: 79%"></span><span style="height: 48%"></span><span style="height: 71%"></span><span style="height: 36%"></span>
+              <span style="height: 61%"></span><span style="height: 63%"></span><span style="height: 82%"></span><span style="height: 46%"></span>
+              <span style="height: 63%"></span><span style="height: 64%"></span><span style="height: 32%"></span><span style="height: 39%"></span>
+              <span style="height: 48%"></span><span style="height: 43%"></span>
+            </div>
+            <span class="time">1:12</span>
+          </div>
+          <div class="vo-from">от: мама</div>
+          <div class="tr">«Доча, не забудь шапку. И позвони, когда доедете!»</div>
+        </div>
+
+        <div class="vo vo-2">
+          <div class="vo-pill">
+            <span class="pl"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1l13 8-13 8z"/></svg></span>
+            <div class="wave">
+              <span style="height: 18%"></span><span style="height: 23%"></span><span style="height: 18%"></span><span style="height: 66%"></span>
+              <span style="height: 86%"></span><span style="height: 45%"></span><span style="height: 73%"></span><span style="height: 75%"></span>
+              <span style="height: 88%"></span><span style="height: 68%"></span><span style="height: 93%"></span><span style="height: 52%"></span>
+              <span style="height: 30%"></span><span style="height: 91%"></span><span style="height: 36%"></span><span style="height: 21%"></span>
+              <span style="height: 61%"></span><span style="height: 36%"></span><span style="height: 86%"></span><span style="height: 86%"></span>
+              <span style="height: 64%"></span><span style="height: 45%"></span><span style="height: 34%"></span><span style="height: 54%"></span>
+              <span style="height: 63%"></span><span style="height: 80%"></span><span style="height: 50%"></span><span style="height: 86%"></span>
+              <span style="height: 77%"></span><span style="height: 36%"></span><span style="height: 50%"></span><span style="height: 25%"></span>
+              <span style="height: 20%"></span><span style="height: 39%"></span>
+            </div>
+            <span class="time">0:38</span>
+          </div>
+          <div class="vo-from">от: Лиза</div>
+          <div class="tr">«Я до сих пор смеюсь с той фотки в кабинке»</div>
+        </div>
+
+        <div class="vo vo-3">
+          <div class="vo-pill">
+            <span class="pl"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1l13 8-13 8z"/></svg></span>
+            <div class="wave">
+              <span style="height: 45%"></span><span style="height: 80%"></span><span style="height: 84%"></span><span style="height: 41%"></span>
+              <span style="height: 27%"></span><span style="height: 52%"></span><span style="height: 34%"></span><span style="height: 46%"></span>
+              <span style="height: 66%"></span><span style="height: 16%"></span><span style="height: 18%"></span><span style="height: 54%"></span>
+              <span style="height: 93%"></span><span style="height: 23%"></span><span style="height: 46%"></span><span style="height: 91%"></span>
+              <span style="height: 50%"></span><span style="height: 16%"></span><span style="height: 50%"></span><span style="height: 46%"></span>
+              <span style="height: 50%"></span><span style="height: 30%"></span><span style="height: 88%"></span><span style="height: 61%"></span>
+              <span style="height: 84%"></span><span style="height: 91%"></span><span style="height: 21%"></span><span style="height: 46%"></span>
+              <span style="height: 84%"></span><span style="height: 36%"></span><span style="height: 64%"></span><span style="height: 46%"></span>
+              <span style="height: 29%"></span><span style="height: 43%"></span>
+            </div>
+            <span class="time">0:57</span>
+          </div>
+          <div class="vo-from">от: ты</div>
+          <div class="tr">«Давай каждый год приходить сюда. Обещаешь?»</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. ВСПЫШКА: СТОПКА ФОТО ============ -->
+    <section class="flashsec">
+      <div class="flash-wood wood"></div>
+
+      <div class="flash-text">
+        <div class="flash-title">
+          <h2 class="glitch">вспышка</h2>
+        </div>
+        <p>Кадр за кадром — и вот уже целая стопка воспоминаний.</p>
+      </div>
+
+      <div class="stack">
+        <div class="pp p1"><img src="images/stack-1.jpg" alt="Наряжаем ёлку вместе, рядом бегают собаки"></div>
+        <div class="pp p2"><img src="images/stack-2.jpg" alt="Две собаки в новогодних шапках"></div>
+        <div class="pp p3"><img src="images/stack-3.jpg" alt="Чокаемся бокалами"></div>
+        <div class="pp p4"><img src="images/stack-4.jpg" alt="Девушка в новогодней шапке с бенгальским огнём"></div>
+        <div class="pp p5">
+          <img src="images/stack-5.jpg" alt="Он держит подарок с бантом">
+          <div class="p5-caption">с новым годом!</div>
+        </div>
+        <div class="click">щёлк</div>
+        <span class="stack-dot stack-dot-1"></span>
+        <span class="stack-dot stack-dot-2"></span>
+      </div>
+    </section>
+
+    <!-- ============ 7. ФОТОКАБИНКА ============ -->
+    <section class="booth-sec">
+      <div class="booth-wood wood" aria-hidden="true"></div>
+
+      <div class="booth">
+        <svg class="booth-lines" viewBox="0 0 640 800" aria-hidden="true" fill="none" stroke="#A6E3D3" stroke-width="3" stroke-linejoin="round">
+          <rect x="70" y="20" width="500" height="90" rx="6"/>
+          <rect x="88" y="36" width="464" height="58" rx="4" stroke-width="2"/>
+          <path d="M90 110v640h460V110"/>
+          <path d="M60 760h520" stroke-width="4"/>
+          <path d="M90 760v20M550 760v20"/>
+          <rect x="120" y="150" width="230" height="460" rx="4"/>
+          <rect x="380" y="150" width="140" height="200" rx="4" stroke-width="2"/>
+          <circle cx="450" cy="420" r="30" stroke-width="2"/>
+          <circle cx="450" cy="420" r="12" stroke-width="2"/>
+          <rect x="400" y="480" width="100" height="16" rx="3" stroke-width="2"/>
+          <rect x="400" y="540" width="100" height="70" rx="3" stroke-width="2"/>
+          <path d="M412 560h76M412 578h76M412 596h50" stroke-width="1.5"/>
+          <path d="M150 700h40v30h-40zM440 680v50" stroke-width="2"/>
+        </svg>
+
+        <div class="booth-name">Morrow</div>
+
+        <!-- окошко со шторкой -->
+        <div class="booth-window">
+          <img class="booth-photo" src="images/booth-photo.jpg" alt="Они сидят на скамейке в коньках">
+          <div class="flash"></div>
+          <div class="curtain"></div>
+        </div>
+
+        <!-- лента с фото выезжает -->
+        <div class="booth-out">
+          <div class="strip">
+            <img src="images/booth-1.jpg" alt="Кадр 1 из фотобудки">
+            <img src="images/booth-2.jpg" alt="Кадр 2 из фотобудки">
+            <img src="images/booth-3.jpg" alt="Кадр 3 из фотобудки">
+            <img src="images/booth-4.jpg" alt="Кадр 4 из фотобудки">
+          </div>
+        </div>
+      </div>
+
+      <div class="count-block">
+        <div class="count">
+          <span>3</span><span class="count-dot1">·</span><span>2</span><span class="count-dot2">·</span><span>1</span>
+        </div>
+        <h2>Улыбнись — вспышка через три секунды</h2>
+        <div class="count-hint"><span></span>наведи на кабинку</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 8. ПОДВАЛ ============ -->
+  <footer class="keep">
+    <div class="keep-mint"></div>
+    <h2>сохрани<br><span>это</span></h2>
+
+    <div class="mini m1"><img src="images/strip-2.jpg" alt="Поцелуй"></div>
+    <div class="mini m2"><img src="images/katok.jpg" alt="Мы на катке"></div>
+    <div class="mini m3"><img src="images/strip-3.jpg" alt="Два какао"></div>
+
+    <div class="keep-name">Воробьева Виктория<br>Б26УКИ02</div>
+  </footer>
+
+</div>
 </body>
 
 </html>

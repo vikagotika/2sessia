@@ -1,0 +1,418 @@
+/* ============ ВЕРСИЯ ДЛЯ ТЕЛЕФОНА ============
+   Здесь размеры считаются от экрана телефона (100vw = 100vw).
+   scale — увеличивает блок целиком вместе со всем, что внутри,
+   transform-origin: top left — увеличивает от левого верхнего угла. */
+
+@media (max-width: 600px) {
+
+  /* текстуры на телефоне крупнее, чтобы не было видно швов */
+  .wood {
+    background-size: 153.85vw 256.41vw;
+  }
+
+  .paper {
+    background-size: 131.28vw;
+  }
+
+  /* --- 1. главный экран --- */
+  .hero {
+    height: 220.51vw;
+  }
+
+  .hero-wood {
+    left: 60.51vw;
+    width: 39.49vw;
+    height: 143.59vw;
+  }
+
+  .meta {
+    left: 4.1vw;
+    right: 4.1vw;
+    top: 4.1vw;
+    display: flex;
+    justify-content: space-between;
+    font-size: 2.05vw;
+  }
+
+  .meta-2 {
+    display: none;
+  }
+
+  .hero-title {
+    left: 2.56vw;
+    top: 10.26vw;
+    width: 97.44vw;
+    height: 33.33vw;
+  }
+
+  .hero-title h1,
+  .hero-title-mint {
+    font-size: 28.72vw;
+  }
+
+  /* мятный кусок начинается там, где начинается дерево */
+  .hero-title-mint {
+    clip-path: inset(0 0 0 57.95vw);
+  }
+
+  .album {
+    left: 6.15vw;
+    top: 38.46vw;
+    font-size: 22.05vw;
+  }
+
+  .sleeve-hero {
+    left: 52.82vw;
+    top: 74.36vw;
+    scale: 1.7;
+    transform-origin: top left;
+  }
+
+  /* камушки и точки на телефоне убираем, чтобы не мешали */
+  .hero > .gem,
+  .hero .dot {
+    display: none;
+  }
+
+  /* точка, из которой вылетают камушки, — рядом с фото в файлике;
+     scale делает камушки крупнее и разлёт шире */
+  .burst {
+    left: 74.36vw;
+    top: 102.56vw;
+    scale: 1.6;
+  }
+
+  .hero-mint {
+    top: 143.59vw;
+    height: 76.92vw;
+  }
+
+  .hero-brown {
+    top: 138.46vw;
+    width: 4.62vw;
+    height: 82.05vw;
+  }
+
+  .hero-dark {
+    left: 69.23vw;
+    top: 138.46vw;
+    width: 30.77vw;
+    height: 82.05vw;
+  }
+
+  .seal-wrap {
+    left: 71.79vw;
+    top: 148.72vw;
+    scale: 1.6;
+    transform-origin: top left;
+  }
+
+  .hero-text {
+    left: 8.72vw;
+    top: 151.28vw;
+    width: 56.41vw;
+    font-size: 5.38vw;
+  }
+
+  .star {
+    left: 15.38vw;
+    top: 179.49vw;
+    scale: 1.3;
+    transform-origin: top left;
+  }
+
+  /* --- 2. плёнка --- */
+  .film {
+    height: 38.46vw;
+  }
+
+  .film-holes {
+    height: 1.79vw;
+    background: repeating-linear-gradient(90deg, #DCE4E8 0 2.05vw, transparent 2.05vw 4.87vw);
+  }
+
+  .film-holes-top {
+    top: 1.79vw;
+  }
+
+  .film-holes-bottom {
+    bottom: 1.79vw;
+  }
+
+  .track {
+    top: 5.9vw;
+    gap: 2.56vw;
+  }
+
+  .flick {
+    width: 23.08vw;
+    height: 26.67vw;
+  }
+
+  /* --- 3. коробка: вещи стоят в два столбика --- */
+  .memory {
+    height: 189.74vw;
+  }
+
+  .memory-head {
+    left: 4.1vw;
+    top: 5.13vw;
+    flex-wrap: wrap;
+    gap: 0 4.1vw;
+  }
+
+  .memory-head h2 {
+    font-size: 12.82vw;
+  }
+
+  .memory-head span {
+    font-size: 2.05vw;
+  }
+
+  .box {
+    left: 3.08vw;
+    top: 30.77vw;
+    width: 93.85vw;
+    height: 153.85vw;
+  }
+
+  .obj {
+    scale: 1.6;
+    transform-origin: top left;
+  }
+
+  .cap {
+    font-size: 3.85vw;
+  }
+
+  .env { left: 2.05vw; top: 5.13vw; }
+  .cassette { left: 48.72vw; top: 3.59vw; }
+  .key { left: 48.72vw; top: 30.77vw; }
+  .strip4 { left: 2.05vw; top: 38.46vw; }
+  .flower { left: 18.97vw; top: 38.46vw; }
+  .katok { left: 51.28vw; top: 48.72vw; }
+  .ring { left: 23.08vw; top: 81.03vw; }
+  .candy-1 { left: 38.46vw; top: 88.46vw; }
+  .ticket { left: 3.08vw; top: 98.72vw; }
+  .receipt { left: 72.82vw; top: 92.31vw; }
+  .candy-2 { left: 34.87vw; top: 112.82vw; }
+  .voice-mini { left: 2.56vw; top: 130.77vw; }
+
+  .box-gem {
+    display: none;
+  }
+
+  /* --- 4. альбом: страницы друг под другом --- */
+  .spread {
+    height: auto;
+    padding: 10.26vw 4.1vw 7.69vw;
+  }
+
+  .spread-title {
+    font-size: 12.56vw;
+  }
+
+  /* каждая страница — это страница с компьютера, увеличенная в 2 раза */
+  .pages {
+    display: block;
+    height: auto;
+    margin-top: 7.69vw;
+  }
+
+  .page-left,
+  .page-right {
+    width: 45.9vw;
+    height: 59.74vw;
+    scale: 2;
+    transform-origin: top left;
+    margin-bottom: 63.85vw;
+  }
+
+  .page-right {
+    margin-bottom: 59.74vw;
+  }
+
+  .rings {
+    display: none;
+  }
+
+  /* --- 5. голосовые --- */
+  .voices {
+    height: auto;
+    padding: 7.69vw 4.1vw 12.82vw;
+    flex-direction: column;
+    gap: 2.56vw;
+  }
+
+  .voices-title {
+    width: 100%;
+  }
+
+  .voices-title h2 {
+    font-size: 18.46vw;
+  }
+
+  .voices-title p {
+    margin-top: 2.56vw;
+    font-size: 2.05vw;
+  }
+
+  .voices-list {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 6.67vw;
+    padding-top: 4.1vw;
+  }
+
+  .vo-pill {
+    height: 17.95vw;
+    border-radius: 8.97vw;
+    gap: 3.08vw;
+    padding: 0 4.62vw;
+  }
+
+  .pl {
+    width: 11.28vw;
+    height: 11.28vw;
+  }
+
+  .pl svg {
+    width: 3.59vw;
+    height: 4.1vw;
+  }
+
+  .vo-pill .wave {
+    height: 8.72vw;
+    gap: 2px;
+  }
+
+  .vo-pill .wave span {
+    width: 0.77vw;
+  }
+
+  .vo-pill .time {
+    font-size: 2.82vw;
+  }
+
+  .vo-from {
+    margin: 2.56vw 0 0 5.13vw;
+    font-size: 2.31vw;
+  }
+
+  .tr {
+    margin: 2.05vw 0 0 5.13vw;
+    font-size: 5.13vw;
+  }
+
+  /* --- 6. вспышка: стопка фото под надписью --- */
+  .flashsec {
+    height: 194.87vw;
+  }
+
+  .flash-wood {
+    width: 100%;
+    height: 84.62vw;
+  }
+
+  .flash-text {
+    left: 4.1vw;
+    top: 7.69vw;
+  }
+
+  .flash-title {
+    width: 91.79vw;
+    height: 28.21vw;
+  }
+
+  .flash-title h2 {
+    left: 0;
+    font-size: 30.77vw;
+  }
+
+  .flash-text p {
+    margin-top: 5.13vw;
+    max-width: 76.92vw;
+    font-size: 4.62vw;
+  }
+
+  .stack {
+    left: 1.54vw;
+    top: 74.36vw;
+    scale: 1.75;
+    transform-origin: top left;
+  }
+
+  /* --- 7. кабинка --- */
+  .booth-sec {
+    height: 202.56vw;
+  }
+
+  .booth-wood {
+    width: 100%;
+    height: 128.21vw;
+  }
+
+  .booth {
+    left: 7.69vw;
+    top: 10.26vw;
+    scale: 1.9;
+    transform-origin: top left;
+  }
+
+  .count-block {
+    left: 4.1vw;
+    top: 135.9vw;
+    width: 91.79vw;
+  }
+
+  .count {
+    font-size: 28.21vw;
+  }
+
+  .count-block h2 {
+    margin-top: 4.1vw;
+    font-size: 7.69vw;
+  }
+
+  .count-hint {
+    margin-top: 4.62vw;
+    font-size: 2.31vw;
+  }
+
+  /* --- 8. подвал --- */
+  .keep {
+    height: 38.46vw;
+  }
+
+  .keep-mint {
+    width: 51.28vw;
+    height: 38.46vw;
+  }
+
+  .keep h2 {
+    left: 4.1vw;
+    top: 5.13vw;
+    font-size: 14.36vw;
+  }
+
+  .keep h2 span {
+    margin-left: 16.92vw;
+  }
+
+  .mini {
+    top: 5.13vw;
+    scale: 1.6;
+    transform-origin: top left;
+    transform: translateY(38.46vw);
+  }
+
+  .m1 { left: 53.85vw; }
+  .m2 { left: 67.18vw; }
+  .m3 { left: 80.51vw; }
+
+  .keep-name {
+    right: 4.1vw;
+    bottom: 4.1vw;
+    font-size: 2.31vw;
+  }
+}

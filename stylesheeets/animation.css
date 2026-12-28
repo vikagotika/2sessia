@@ -1,0 +1,452 @@
+/* ============ ВСЕ АНИМАЦИИ И НАВЕДЕНИЯ ============ */
+
+/* 1 — зерно плёнки дрожит */
+.grain {
+  animation: grainmv .6s steps(3) infinite;
+}
+
+@keyframes grainmv {
+  0% { background-position: 0 0; }
+  33% { background-position: -4.17vw 2.78vw; }
+  66% { background-position: 3.47vw -4.86vw; }
+}
+
+/* 2 — цветные блики медленно плавают */
+.leak {
+  animation: leak 9s ease-in-out infinite;
+}
+
+.leak-2 {
+  animation-delay: -3s;
+}
+
+@keyframes leak {
+  0%, 100% { opacity: .35; transform: translate(0, 0) scale(1); }
+  50% { opacity: .7; transform: translate(2.78vw, -2.08vw) scale(1.15); }
+}
+
+/* 3 — камушки крутятся и мерцают */
+.gem {
+  animation: gem 3.2s linear infinite;
+}
+
+@keyframes gem {
+  0% { transform: rotate(0) scale(1); }
+  25% { transform: rotate(90deg) scale(.82); }
+  50% { transform: rotate(180deg) scale(1.05); }
+  75% { transform: rotate(270deg) scale(.86); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* 4 — блик бежит по прозрачному файлику */
+.sheen {
+  animation: sheen 5s ease-in-out infinite;
+}
+
+@keyframes sheen {
+  0% { background-position: 100% 0; }
+  60%, 100% { background-position: -60% 0; }
+}
+
+/* 5 — фото выезжает из файлика вверх, скотч отклеивается */
+.sleeve .ph,
+.tag {
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.sleeve:hover .ph {
+  transform: translateY(-5.56vw) rotate(3deg);
+}
+
+.sleeve:hover .tag {
+  transform: translateY(-5.56vw) rotate(-14deg);
+}
+
+/* 6 — Morrow и flash дрожат с цветной тенью, как сбой на плёнке */
+.glitch {
+  transition: transform .2s;
+}
+
+.hero-title:hover .glitch,
+.flash-title:hover .glitch {
+  animation: glitch .35s steps(2) infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0, 0); text-shadow: 0.42vw 0 #A6E3D3, -0.42vw 0 #141010; }
+  50% { transform: translate(-0.28vw, 2px); text-shadow: -0.56vw 0 #A6E3D3, 0.56vw 0 #5B2F1E; }
+}
+
+/* 7 — при наведении на главный экран из точки разлетаются камушки */
+.burst .b {
+  transform: translate(0, 0) scale(0);
+  transition: transform .7s cubic-bezier(.2, 1.4, .3, 1);
+}
+
+.hero:hover .burst .b {
+  transform: translate(var(--x), var(--y)) scale(1);
+}
+
+/* 8 — печать крутится, при наведении быстрее */
+.seal {
+  animation: spin 16s linear infinite;
+}
+
+.seal-wrap:hover .seal {
+  animation-duration: 1.8s;
+}
+
+.hero:hover .seal {
+  animation-direction: reverse;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 9 — звезда с фото немного покачивается */
+.star {
+  animation: star 5s ease-in-out infinite;
+}
+
+@keyframes star {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+/* 10 — кружочки увеличиваются и становятся мятными */
+.dot {
+  transition: transform .4s cubic-bezier(.2, 1.6, .3, 1), background .4s;
+}
+
+.dot:hover {
+  transform: scale(3.2);
+  background: #A6E3D3;
+}
+
+/* 11 — плёнка едет, кадры мигают ЧБ / сепия, при наведении останавливается */
+.track {
+  animation: marq 26s linear infinite;
+}
+
+.film:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes marq {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.flick {
+  animation: flick .9s steps(1) infinite;
+  transition: transform .3s;
+}
+
+.flick:nth-child(6n+2) { animation-delay: -.3s; }
+.flick:nth-child(6n+3) { animation-delay: -.6s; }
+.flick:nth-child(6n+4) { animation-delay: -.15s; }
+.flick:nth-child(6n+5) { animation-delay: -.45s; }
+.flick:nth-child(6n+6) { animation-delay: -.75s; }
+
+.flick:hover {
+  animation: none;
+  transform: scale(1.12) rotate(-2deg);
+}
+
+@keyframes flick {
+  0% { filter: grayscale(1) contrast(1.25); }
+  33% { filter: sepia(.9) contrast(1.1); }
+  66% { filter: grayscale(1) brightness(1.2) contrast(1.4); }
+}
+
+/* 12 — вещи в коробке: наведи на вещь — она поднимается и показывает подпись */
+.obj {
+  transition: transform .6s cubic-bezier(.2, 1.3, .3, 1), filter .6s;
+}
+
+.box:hover .obj {
+  transform: translateY(-0.35vw) rotate(var(--r, 0deg));
+}
+
+.box .obj:hover {
+  transform: translateY(-1.81vw) rotate(0deg) scale(1.08);
+  filter: drop-shadow(0 2.08vw 1.81vw rgba(30, 15, 8, .45));
+  z-index: 30;
+}
+
+.cap {
+  transition: opacity .3s, margin .3s;
+}
+
+.obj:hover .cap {
+  opacity: 1;
+  margin-top: 2.08vw;
+}
+
+/* письмо вылезает из конверта */
+.let {
+  transition: transform .8s cubic-bezier(.2, 1, .3, 1);
+}
+
+.env:hover .let {
+  transform: translateY(-9.03vw) rotate(-4deg);
+}
+
+/* катушки кассеты крутятся */
+.reel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.obj:hover .reel {
+  animation: spin 1.4s linear infinite;
+}
+
+/* фантик шуршит */
+.candy:hover .foil {
+  animation: wig .45s ease-in-out 2;
+}
+
+@keyframes wig {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-7deg) scale(1.04); }
+  75% { transform: rotate(6deg) scale(.98); }
+}
+
+/* цветок качается */
+.flower:hover .fl {
+  animation: sway 1.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+
+/* 13 — звуковая волна прыгает, когда наводишь на голосовое */
+.vo:hover .wave span,
+.obj:hover .wave span {
+  animation: wv .9s ease-in-out infinite;
+}
+
+.wave span:nth-child(3n) { animation-delay: -.3s; }
+.wave span:nth-child(3n+1) { animation-delay: -.6s; }
+.wave span:nth-child(5n) { animation-delay: -.15s; }
+
+@keyframes wv {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(.25); }
+}
+
+/* голосовое выпрямляется, текст становится ярким */
+.vo {
+  transition: transform .5s cubic-bezier(.2, 1.3, .3, 1);
+}
+
+.vo:hover {
+  transform: translateY(-0.69vw) rotate(0);
+}
+
+.tr {
+  opacity: .3;
+  transition: opacity .4s .15s;
+}
+
+.vo:hover .tr {
+  opacity: 1;
+}
+
+.pl {
+  transition: transform .3s;
+}
+
+.vo:hover .pl {
+  transform: scale(1.15);
+}
+
+/* 14 — альбом: два парня крутятся вместе,
+         второй начинает на два кадра позже (2.1s / 7 кадров = 0.3s, два кадра = 0.6s) */
+.boy {
+  animation: turn 2.1s steps(7, jump-none) infinite;
+}
+
+.boy-2 {
+  animation-delay: 0.6s;
+}
+
+@keyframes turn {
+  to { background-position: 0 100%; }
+}
+
+/* варежки: руки то врозь, то вместе */
+.mittens {
+  animation: mittens 1.4s steps(2, jump-none) infinite;
+}
+
+@keyframes mittens {
+  to { background-position: 0 100%; }
+}
+
+/* фото переворачивается, бирки поднимаются */
+.flip-in {
+  transition: transform .9s cubic-bezier(.2, .8, .2, 1);
+}
+
+.flip:hover .flip-in {
+  transform: rotateY(180deg);
+}
+
+.lift {
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s;
+}
+
+.lift:hover {
+  transform: translateY(-0.69vw) rotate(0deg);
+  box-shadow: 0 2.08vw 3.47vw rgba(43, 20, 13, .35);
+}
+
+/* фото пары: 5 кадров сменяют друг друга, каждый держится 0.6 секунды */
+.couple {
+  animation: couple 3s steps(5, jump-none) infinite;
+}
+
+@keyframes couple {
+  to { background-position: 0 100%; }
+}
+
+/* камушки на портрете бесконечно появляются и исчезают по очереди:
+   у каждого своя задержка animation-delay (она записана в HTML),
+   поэтому они вспыхивают в разных местах в разное время */
+.gem-in {
+  transform: scale(0);
+  animation: gemin 6s ease-in-out infinite;
+}
+
+/* камушки на фото не крутятся, только появляются и исчезают */
+.gem-in .gem {
+  animation: none;
+}
+
+@keyframes gemin {
+  0% { transform: scale(0); }
+  8% { transform: scale(1.25); }
+  14%, 30% { transform: scale(1); }
+  38%, 100% { transform: scale(0); }
+}
+
+/* наклейки отгибаются */
+.peel {
+  transition: transform .5s;
+}
+
+.peel:hover {
+  transform: rotate(-14deg) translate(-0.56vw, -0.69vw) scale(1.08);
+}
+
+/* 15 — стопка: фото по очереди падают сверху друг на друга,
+        при наведении разлетаются в стороны */
+.p1 { animation: p1 3.5s ease-in infinite; }
+.p2 { animation: p2 3.5s ease-in infinite; }
+.p3 { animation: p3 3.5s ease-in infinite; }
+.p4 { animation: p4 3.5s ease-in infinite; }
+.p5 { animation: p5 3.5s ease-in infinite; }
+
+/* фото сначала невидимое, большое и выше места (как будто летит сверху),
+   потом падает на место; в конце все исчезают и всё начинается заново */
+@keyframes p1 {
+  0% { opacity: 0; scale: 1.3; translate: 0 -4.17vw; }
+  8%, 85% { opacity: 1; scale: 1; translate: 0 0; }
+  95%, 100% { opacity: 0; }
+}
+
+@keyframes p2 {
+  0%, 12% { opacity: 0; scale: 1.3; translate: 0 -4.17vw; }
+  20%, 85% { opacity: 1; scale: 1; translate: 0 0; }
+  95%, 100% { opacity: 0; }
+}
+
+@keyframes p3 {
+  0%, 24% { opacity: 0; scale: 1.3; translate: 0 -4.17vw; }
+  32%, 85% { opacity: 1; scale: 1; translate: 0 0; }
+  95%, 100% { opacity: 0; }
+}
+
+@keyframes p4 {
+  0%, 36% { opacity: 0; scale: 1.3; translate: 0 -4.17vw; }
+  44%, 85% { opacity: 1; scale: 1; translate: 0 0; }
+  95%, 100% { opacity: 0; }
+}
+
+@keyframes p5 {
+  0%, 48% { opacity: 0; scale: 1.3; translate: 0 -4.17vw; }
+  56%, 85% { opacity: 1; scale: 1; translate: 0 0; }
+  95%, 100% { opacity: 0; }
+}
+
+.pp {
+  transition: transform .7s cubic-bezier(.2, .8, .2, 1);
+}
+
+.stack:hover .pp {
+  animation: none;
+}
+
+.stack:hover .p1 { transform: translate(-7.64vw, -2.78vw) rotate(-16deg); }
+.stack:hover .p2 { transform: translate(8.33vw, -4.86vw) rotate(14deg); }
+.stack:hover .p3 { transform: translate(-10.42vw, 6.25vw) rotate(-8deg); }
+.stack:hover .p4 { transform: translate(7.64vw, 4.17vw) rotate(18deg); }
+.stack:hover .p5 { transform: translate(0, 2.78vw) rotate(-2deg) scale(1.06); }
+
+/* 16 — кабинка: шторка отъезжает, вспышка, лента выезжает */
+.curtain {
+  transition: transform .9s cubic-bezier(.6, 0, .2, 1);
+}
+
+.booth:hover .curtain {
+  transform: scaleX(.16);
+}
+
+.booth:hover .flash {
+  animation: flash 1.6s linear infinite;
+}
+
+@keyframes flash {
+  0%, 60% { opacity: 0; }
+  63% { opacity: .95; }
+  75%, 100% { opacity: 0; }
+}
+
+.strip {
+  transition: transform 1.6s cubic-bezier(.3, .7, .2, 1);
+}
+
+.booth:hover .strip {
+  transform: translateY(0);
+}
+
+/* цифры 3·2·1 прыгают */
+.count:hover span {
+  animation: pop .9s steps(1) infinite;
+}
+
+.count span:nth-child(2),
+.count span:nth-child(3) { animation-delay: .3s; }
+.count span:nth-child(4),
+.count span:nth-child(5) { animation-delay: .6s; }
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  33% { transform: scale(1.25) rotate(-6deg); }
+  66% { transform: scale(.9) rotate(4deg); }
+}
+
+/* 17 — подвал: при наведении снизу выезжают три мини-фото */
+.mini {
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.keep:hover .m1 { transform: translateY(0.97vw) rotate(-12deg); }
+.keep:hover .m2 { transform: translateY(-1.39vw) rotate(4deg); }
+.keep:hover .m3 { transform: translateY(0.42vw) rotate(14deg); }
