@@ -235,7 +235,7 @@ body {
 .album {
   position: absolute;
   left: 4.17vw;
-  top: 27.78vw;
+  top: 25vw;
   font: 400 18.75vw/1 'Great Vibes', cursive;
   color: #5B2F1E;
   white-space: nowrap;
@@ -340,6 +340,17 @@ body {
   z-index: 3;
 }
 
+/* копии печати и камушки вокруг — только для телефона */
+.seal-copy,
+.seal-gem {
+  display: none;
+}
+
+/* камушки под «альбом» не реагируют на мышку */
+.album-gem {
+  pointer-events: none;
+}
+
 .seal {
   display: block;
   width: 100%;
@@ -364,7 +375,7 @@ body {
   position: absolute;
   left: 54.17vw;
   top: 65.97vw;
-  width: 25.69vw;
+  width: 27.78vw;
   font: italic 400 2.64vw/1.15 'Playfair Display', serif;
   color: #3A1E15;
 }
