@@ -30,6 +30,11 @@
   animation: gem 3.2s linear infinite;
 }
 
+/* камушки под «альбом» не крутятся, просто стоят */
+.album-gem {
+  animation: none;
+}
+
 @keyframes gem {
   0% { transform: rotate(0) scale(1); }
   25% { transform: rotate(90deg) scale(.82); }
