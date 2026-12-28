@@ -73,8 +73,8 @@
 }
 
 @keyframes glitch {
-  0% { transform: translate(0, 0); text-shadow: 0.42vw 0 #A6E3D3, -0.42vw 0 #141010; }
-  50% { transform: translate(-0.28vw, 2px); text-shadow: -0.56vw 0 #A6E3D3, 0.56vw 0 #5B2F1E; }
+  0% { transform: translate(0, 0); text-shadow: 0.42vw 0 #AED6F1, -0.42vw 0 #141010; }
+  50% { transform: translate(-0.28vw, 2px); text-shadow: -0.56vw 0 #AED6F1, 0.56vw 0 #5B2F1E; }
 }
 
 /* 7 — при наведении на главный экран из точки разлетаются камушки */
@@ -121,7 +121,7 @@
 
 .dot:hover {
   transform: scale(3.2);
-  background: #A6E3D3;
+  background: #AED6F1;
 }
 
 /* 11 — плёнка едет, кадры мигают ЧБ / сепия, при наведении останавливается */
